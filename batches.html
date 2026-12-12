@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Batches</h1>
+<table>
+  <tr><th>Batch</th><th>Product</th><th>Quantity</th></tr>
+  {% for batch_id, product, quantity in batches %}
+  <tr>
+    <td><a href="/batch/{{ batch_id }}">{{ batch_id }}</a></td>
+    <td>{{ product }}</td>
+    <td>{{ quantity }} kg</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

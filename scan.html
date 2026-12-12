@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Record a scan for {{ batch['id'] }}</h1>
+<p>Scanning as <b>{{ session["username"] }}</b></p>
+
+<form method="POST">
+  <p>Step:
+    <select name="step">
+      {% for step in steps %}
+        <option value="{{ step }}">{{ step }}</option>
+      {% endfor %}
+    </select>
+  </p>
+  <p>Location: <input name="location" required></p>
+  <button type="submit">Save scan</button>
+</form>
+
+<p><a href="/batch/{{ batch['id'] }}">← Back to batch</a></p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Login</h1>
+
+{% if error %}
+  <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+  <p>Username: <input name="username" required></p>
+  <p>Password: <input name="password" type="password" required></p>
+  <button type="submit">Login</button>
+</form>
+{% endblock %}

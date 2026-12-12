@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ batch["id"] }} · {{ batch["product"] }}</h1>
+<p>
+  {{ batch["quantity_kg"] }} kg from {{ batch["farm"] }}<br>
+  Harvested: {{ batch["harvest_date"] }} · Promised delivery: {{ batch["promised_date"] }}
+</p>
+
+<h2>Farm-to-shelf story</h2>
+<ol>
+  {% for e in events %}
+  <li>
+    <strong>{{ e["step"] }}</strong> – {{ e["timestamp"] }}<br>
+    {{ e["company"] }}, {{ e["location"] }}
+  </li>
+  {% else %}
+  <li>No scans yet.</li>
+  {% endfor %}
+</ol>
+
+<p><img src="/qr/{{ batch['id'] }}" width="180" alt="QR code"></p>
+<p><a href="/scan/{{ batch['id'] }}">➕ Record a scan</a></p>
+<p><a href="/batches">← Back to batches</a></p>
+{% endblock %}

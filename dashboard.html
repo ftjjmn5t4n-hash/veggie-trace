@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<table>
+  <tr><th>KPI</th><th>Value</th></tr>
+  <tr><td>Waste</td><td>{{ waste_percent }} %</td></tr>
+  <tr><td>Cold-chain compliance</td><td>{{ cold_chain_percent }} %</td></tr>
+</table>
+{% endblock %}
